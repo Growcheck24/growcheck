@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrowCheck – Preisvergleich für Indoor-Growing & Gartenanbau</title>
+  <meta name="description" content="GrowCheck vergleicht täglich Preise für LED Grow Lampen, Growzelte, Dünger, Hydroponik und mehr – aus 20+ deutschen Shops. Jetzt sparen!" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://growcheck.eu/" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://growcheck.eu/" />
+  <meta property="og:title" content="GrowCheck – Preisvergleich für Indoor-Growing & Gartenanbau" />
+  <meta property="og:description" content="Täglich aktualisierte Preise für LED Grow Lampen, Growzelte, Dünger und mehr aus 20+ deutschen Shops. Vergleiche und spare!" />
+  <meta property="og:image" content="https://growcheck.eu/images/mars-hydro-ts3000.jpg" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content="GrowCheck" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GrowCheck – Preisvergleich Indoor-Growing" />
+  <meta name="twitter:description" content="Täglich aktualisierte Preise für Grow-Equipment aus 20+ Shops." />
+  <meta name="twitter:image" content="https://growcheck.eu/images/mars-hydro-ts3000.jpg" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <!-- Self-hosted Fonts (DSGVO-konform) -->
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <!-- Schema.org: Website + SearchAction -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "GrowCheck",
+    "url": "https://growcheck.eu/",
+    "description": "Preisvergleich für Indoor-Growing Equipment",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://growcheck.eu/suche.html?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --primary: #1a6b3c;
+      --primary-dark: #124d2b;
+      --primary-light: #e8f5ee;
+      --accent: #2ecc71;
+      --accent-hover: #27ae60;
+      --nav-bg: #0f3d24;
+      --white: #ffffff;
+      --bg: #f4f6f5;
+      --text: #1a2e22;
+      --text-muted: #6b7a72;
+      --border: #dde8e2;
+      --card-bg: #ffffff;
+      --red: #e74c3c;
+      --orange: #f39c12;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); }
+
+    .topbar { background: var(--primary-dark); color: rgba(255,255,255,0.7); font-size: 0.75rem; padding: 6px 0; text-align: center; }
+    .topbar span { color: var(--accent); font-weight: 600; }
+
+    nav { background: var(--nav-bg); padding: 0 24px; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 16px; height: 64px; }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--white); text-decoration: none; white-space: nowrap; letter-spacing: -0.5px; }
+    .logo em { font-style: normal; color: var(--accent); }
+    .nav-search { flex: 1; max-width: 560px; display: flex; background: white; border-radius: 8px; overflow: hidden; }
+    .nav-search input { flex: 1; border: none; outline: none; padding: 10px 16px; font-family: inherit; font-size: 0.9rem; }
+    .nav-search button { background: var(--accent); border: none; padding: 10px 18px; cursor: pointer; color: white; font-size: 1rem; transition: background 0.2s; }
+    .nav-search button:hover { background: var(--accent-hover); }
+    .nav-actions { display: flex; align-items: center; gap: 20px; margin-left: auto; }
+    .nav-action { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.78rem; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: color 0.2s; cursor: pointer; }
+    .nav-action:hover { color: white; }
+    .nav-action .icon { font-size: 1.2rem; }
+
+    .cat-nav { background: var(--primary); }
+    .cat-nav-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; padding: 0 24px; }
+    .cat-nav-inner::-webkit-scrollbar { display: none; }
+    .cat-link { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.82rem; font-weight: 500; padding: 12px 14px; white-space: nowrap; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    .cat-link:hover, .cat-link.active { color: white; border-bottom-color: var(--accent); }
+
+    .main { max-width: 1280px; margin: 0 auto; padding: 24px; }
+
+    .hero-block { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 16px; padding: 40px 48px; margin-bottom: 24px; position: relative; overflow: hidden; }
+    .hero-block::after { content: '🌱'; position: absolute; right: 48px; top: 50%; transform: translateY(-50%); font-size: 7rem; opacity: 0.15; }
+    .hero-block h1 { font-size: 1.9rem; font-weight: 800; color: white; margin-bottom: 6px; letter-spacing: -0.5px; }
+    .hero-block p { color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-bottom: 24px; }
+    .hero-search-row { display: flex; gap: 10px; max-width: 780px; }
+    .hero-search-main { flex: 1; display: flex; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .hero-search-main input { flex: 1; border: none; outline: none; padding: 14px 20px; font-family: inherit; font-size: 0.95rem; }
+    .plz-field { display: flex; align-items: center; background: white; border-radius: 10px; padding: 0 16px; gap: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); min-width: 160px; }
+    .plz-field input { border: none; outline: none; font-family: inherit; font-size: 0.9rem; width: 80px; }
+    .plz-field input::placeholder { color: var(--text-muted); }
+    .hero-search-btn { background: var(--accent); border: none; border-radius: 10px; padding: 14px 28px; color: white; font-family: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.2); white-space: nowrap; }
+    .hero-search-btn:hover { background: var(--accent-hover); }
+    .hero-tags { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .hero-tag { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; padding: 5px 14px; font-size: 0.78rem; cursor: pointer; transition: all 0.2s; }
+    .hero-tag:hover { background: rgba(255,255,255,0.25); }
+
+    .plz-bar { background: var(--primary-light); border: 1px solid #b8ddc8; border-radius: 10px; padding: 12px 20px; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--primary-dark); }
+    .plz-bar .plz-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .plz-bar a { color: var(--primary); text-decoration: underline; cursor: pointer; margin-left: auto; font-size: 0.8rem; }
+
+    .trust-bar { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px 28px; display: flex; justify-content: space-around; align-items: center; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; }
+    .trust-icon { font-size: 1.4rem; }
+    .trust-text strong { display: block; font-weight: 700; font-size: 0.85rem; }
+    .trust-text span { color: var(--text-muted); font-size: 0.75rem; }
+
+    .sec-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .sec-title { font-size: 1.1rem; font-weight: 700; }
+    .sec-link { color: var(--primary); text-decoration: none; font-size: 0.82rem; font-weight: 600; }
+    .sec-link:hover { text-decoration: underline; }
+
+    .deals-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+    .deal-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; position: relative; transition: all 0.18s; cursor: pointer; }
+    .deal-card:hover { border-color: #aac8b8; box-shadow: 0 4px 16px rgba(0,0,0,0.08); transform: translateY(-2px); }
+    .deal-discount { position: absolute; top: -8px; right: 14px; background: var(--red); color: white; font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+    .deal-emoji { font-size: 2.2rem; margin-bottom: 10px; }
+    .deal-name { font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; }
+    .deal-prices { display: flex; align-items: baseline; gap: 6px; }
+    .deal-price-new { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+    .deal-price-old { font-size: 0.75rem; color: var(--text-muted); text-decoration: line-through; }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+    .cat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px 16px; text-decoration: none; color: var(--text); display: flex; align-items: center; gap: 12px; transition: all 0.18s; }
+    .cat-card:hover { border-color: var(--primary); box-shadow: 0 4px 16px rgba(26,107,60,0.1); transform: translateY(-1px); }
+    .cat-emoji { font-size: 1.8rem; flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    .cat-emoji img { width: 44px; height: 44px; object-fit: contain; border-radius: 6px; }
+    .cat-card-name { font-weight: 600; font-size: 0.88rem; margin-bottom: 2px; }
+    .cat-card-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 300px; gap: 24px; margin-bottom: 24px; }
+    .products-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .prod-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: all 0.18s; cursor: pointer; position: relative; }
+    .prod-card:hover { border-color: #aac8b8; box-shadow: 0 6px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+    .prod-badge { position: absolute; top: 10px; left: 10px; background: var(--primary); color: white; font-size: 0.65rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
+    .prod-badge.deal { background: var(--red); }
+    .prod-wishlist { position: absolute; top: 10px; right: 10px; background: white; border: 1px solid var(--border); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+    .prod-wishlist:hover { border-color: var(--red); color: var(--red); }
+    .prod-img { height: 160px; background: #f8faf9; display: flex; align-items: center; justify-content: center; font-size: 4rem; border-bottom: 1px solid var(--border); }
+    .prod-body { padding: 14px; }
+    .prod-brand { font-size: 0.7rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+    .prod-name { font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .prod-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .stars { color: var(--orange); font-size: 0.75rem; }
+    .rating-count { font-size: 0.72rem; color: var(--text-muted); }
+    .prod-price-block { display: flex; justify-content: space-between; align-items: flex-end; }
+    .prod-price-from { font-size: 0.7rem; color: var(--text-muted); }
+    .prod-price { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .prod-shops { font-size: 0.7rem; color: var(--text-muted); text-align: right; }
+    .prod-compare-btn { display: block; width: 100%; margin-top: 10px; background: var(--primary-light); border: 1px solid #b8ddc8; color: var(--primary); padding: 8px; border-radius: 7px; font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .prod-compare-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .sidebar-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .sidebar-card-header { background: var(--primary); color: white; padding: 12px 16px; font-weight: 700; font-size: 0.88rem; }
+    .sidebar-card-body { padding: 16px; }
+    .shop-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+    .shop-item:last-child { border-bottom: none; }
+    .shop-name { font-weight: 600; }
+    .shop-meta { color: var(--text-muted); font-size: 0.72rem; }
+    .shop-commission { background: var(--primary-light); color: var(--primary); font-weight: 700; font-size: 0.72rem; padding: 3px 8px; border-radius: 4px; }
+    .preiswecker-form { display: flex; flex-direction: column; gap: 10px; }
+    .preiswecker-form input { border: 1px solid var(--border); border-radius: 7px; padding: 10px 12px; font-family: inherit; font-size: 0.85rem; outline: none; transition: border-color 0.2s; }
+    .preiswecker-form input:focus { border-color: var(--primary); }
+    .preiswecker-btn { background: var(--accent); border: none; border-radius: 7px; padding: 10px; color: white; font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: background 0.2s; }
+    .preiswecker-btn:hover { background: var(--accent-hover); }
+
+    footer { background: var(--nav-bg); color: rgba(255,255,255,0.6); margin-top: 40px; padding: 32px 24px; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-logo { color: white; font-weight: 800; font-size: 1.1rem; }
+    .footer-logo em { font-style: normal; color: var(--accent); }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.78rem; transition: color 0.2s; }
+    .footer-links a:hover { color: white; }
+    .footer-copy { font-size: 0.72rem; }
+
+    /* ── MODALS ───────────────────────────────────────────────── */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:500; align-items:center; justify-content:center; backdrop-filter:blur(2px); }
+    .modal-overlay.open { display:flex; }
+    .modal { background:white; border-radius:16px; padding:32px; width:420px; max-width:92vw; box-shadow:0 24px 64px rgba(0,0,0,0.25); position:relative; }
+    .modal h2 { font-size:1.2rem; font-weight:800; margin-bottom:6px; }
+    .modal > p { color:var(--text-muted); font-size:0.85rem; margin-bottom:20px; }
+    .modal-close { position:absolute; top:16px; right:16px; background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--text-muted); padding:4px; transition:color 0.2s; line-height:1; }
+    .modal-close:hover { color:var(--text); }
+    .modal-input-row { display:flex; gap:10px; }
+    .modal-input-row input { flex:1; border:2px solid var(--border); border-radius:8px; padding:12px 16px; font-family:inherit; font-size:1rem; outline:none; transition:border-color 0.2s; }
+    .modal-input-row input:focus { border-color:var(--primary); }
+    .modal-btn { background:var(--primary); color:white; border:none; border-radius:8px; padding:12px 24px; font-family:inherit; font-weight:700; font-size:0.9rem; cursor:pointer; transition:background 0.2s; }
+    .modal-btn:hover { background:var(--primary-dark); }
+    .modal-tabs { display:flex; margin-bottom:20px; border-bottom:2px solid var(--border); }
+    .modal-tab { flex:1; padding:10px; background:none; border:none; font-family:inherit; font-size:0.9rem; font-weight:600; color:var(--text-muted); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; transition:all 0.2s; }
+    .modal-tab.active { color:var(--primary); border-bottom-color:var(--primary); }
+    .modal-tab-panel { display:none; }
+    .modal-tab-panel.active { display:block; }
+    .modal-form { display:flex; flex-direction:column; gap:12px; }
+    .modal-form input { border:2px solid var(--border); border-radius:8px; padding:12px 16px; font-family:inherit; font-size:0.9rem; outline:none; transition:border-color 0.2s; width:100%; }
+    .modal-form input:focus { border-color:var(--primary); }
+    .modal-form-btn { background:var(--primary); color:white; border:none; border-radius:8px; padding:13px; font-family:inherit; font-weight:700; font-size:0.95rem; cursor:pointer; transition:background 0.2s; margin-top:4px; }
+    .modal-form-btn:hover { background:var(--primary-dark); }
+    .modal-link { text-align:center; font-size:0.8rem; color:var(--text-muted); }
+    .modal-link a { color:var(--primary); cursor:pointer; text-decoration:underline; }
+    .modal-wide { width:500px; max-height:85vh; overflow-y:auto; }
+    /* ── WISHLIST MODAL ──────────────────────────────────────── */
+    .wishlist-empty { text-align:center; padding:32px 16px; color:var(--text-muted); }
+    .wl-icon { font-size:3rem; margin-bottom:12px; }
+    .wishlist-item { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); }
+    .wishlist-item:last-child { border-bottom:none; }
+    .wishlist-item-name { font-size:0.88rem; font-weight:600; flex:1; }
+    .wishlist-item-price { color:var(--primary); font-weight:700; font-size:0.9rem; white-space:nowrap; }
+    .wishlist-remove { background:none; border:1px solid var(--border); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:0.75rem; color:var(--text-muted); transition:all 0.2s; }
+    .wishlist-remove:hover { border-color:var(--red); color:var(--red); }
+    /* ── TOAST ───────────────────────────────────────────────── */
+    .toast { position:fixed; bottom:24px; right:24px; background:var(--primary); color:white; padding:12px 20px; border-radius:10px; font-size:0.88rem; font-weight:600; z-index:9999; transform:translateY(20px); opacity:0; transition:all 0.3s ease; box-shadow:0 4px 20px rgba(0,0,0,0.2); max-width:320px; pointer-events:none; }
+    .toast.show { transform:translateY(0); opacity:1; }
+    .toast.toast-error { background:var(--red); }
+    .prod-img img { max-height: 130px; max-width: 90%; object-fit: contain; }
+    .deal-emoji img { max-height: 52px; max-width: 90%; object-fit: contain; }
+
+    @media (max-width: 1024px) {
+      .two-col { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-row { grid-template-columns: repeat(2, 1fr); }
+      .deals-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero-block { padding: 24px 20px; }
+      .hero-search-row { flex-direction: column; }
+      .plz-field { display: none; }
+      .main { padding: 16px; }
+      .products-row { grid-template-columns: 1fr; }
+      nav .nav-actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">🌱 Täglich aktualisierte Preise von <span>20+ Shops</span> in ganz Europa</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Grow<em>Check</em></a>
+    <div class="nav-search">
+      <input type="text" placeholder="Produkt suchen, z.B. Mars Hydro TS 3000..." id="navSearchInput" onkeydown="if(event.key==='Enter')navSearch()" />
+      <button onclick="navSearch()">🔍</button>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-action" onclick="openModal('preisweckerModal')" style="cursor:pointer"><span class="icon">🔔</span><span>Preiswecker</span></a>
+      <a class="nav-action" onclick="openModal('merkzettelModal');renderMerkzettel()" style="cursor:pointer"><span class="icon">♡</span><span id="merkzettelLabel">Merkzettel</span></a>
+      <a class="nav-action" onclick="document.getElementById('plzModal').classList.add('open')" style="cursor:pointer"><span class="icon">📍</span><span>Standort</span></a>
+      <a class="nav-action" onclick="openModal('authModal')" style="cursor:pointer"><span class="icon">👤</span><span>Anmelden</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="cat-nav">
+  <div class="cat-nav-inner">
+    <a href="index.html" class="cat-link active">🔥 Deals</a>
+    <a href="suche.html?kat=led-lampen" class="cat-link">💡 LED Lampen</a>
+    <a href="suche.html?kat=growzelte" class="cat-link">⛺ Growzelte</a>
+    <a href="suche.html?kat=duenger" class="cat-link">🌿 Dünger</a>
+    <a href="suche.html?kat=hydroponik" class="cat-link">💧 Hydroponik</a>
+    <a href="suche.html?kat=gemuse-indoor" class="cat-link">🥦 Gemüse Indoor</a>
+    <a href="suche.html?kat=anzucht" class="cat-link">🌱 Anzucht</a>
+    <a href="suche.html?kat=gewaechshaus" class="cat-link">🏡 Gewächshaus</a>
+    <a href="suche.html?kat=zimmerpflanzen" class="cat-link">🌺 Zimmerpflanzen</a>
+    <a href="suche.html?kat=lueftung" class="cat-link">💨 Lüftung</a>
+    <a href="suche.html?kat=messgeraete" class="cat-link">🧪 Messgeräte</a>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="hero-block">
+    <h1>Europas Preisvergleich für Indoor-Growing 🌱</h1>
+    <p>Vergleiche Preise von 20+ Shops – spare bis zu 40% auf Grow-Lampen, Zelte, Dünger & mehr</p>
+    <div class="hero-search-row">
+      <div class="hero-search-main">
+        <input type="text" id="heroSearchInput" placeholder="Produkt suchen, z.B. Spider Farmer SF-2000..." onkeydown="if(event.key==='Enter')heroSearch()" />
+      </div>
+      <div class="plz-field">
+        <span>📍</span>
+        <input type="text" placeholder="PLZ eingeben" maxlength="5" id="plzInput" />
+      </div>
+      <button class="hero-search-btn" onclick="heroSearch()">Vergleichen</button>
+    </div>
+    <div class="hero-tags">
+      <span class="hero-tag" onclick="location.href='suche.html?kat=led-lampen'">💡 LED Lampen</span>
+      <span class="hero-tag" onclick="location.href='suche.html?kat=growzelte'">⛺ Growzelte 120x120</span>
+      <span class="hero-tag" onclick="location.href='suche.html?q=BioBizz+All-Mix'">🌿 BioBizz All-Mix</span>
+      <span class="hero-tag" onclick="location.href='suche.html?kat=hydroponik'">💧 Autopot System</span>
+      <span class="hero-tag" onclick="location.href='suche.html?kat=gemuse-indoor'">🥦 AeroGarden</span>
+      <span class="hero-tag" onclick="location.href='suche.html?kat=anzucht'">🌱 Anzuchtset</span>
+    </div>
+  </div>
+
+  <div class="plz-bar" id="plzBar" style="display:none;">
+    <div class="plz-dot"></div>
+    <span>Standort: <strong id="plzDisplay"></strong> – Es liefern <strong>12 Shops</strong> in deine Region 🚚</span>
+    <a onclick="document.getElementById('plzBar').style.display='none'">Standort entfernen ✕</a>
+  </div>
+
+  <div class="trust-bar">
+    <div class="trust-item"><span class="trust-icon">🏪</span><div class="trust-text"><strong>20+ Shops</strong><span>verglichen</span></div></div>
+    <div class="trust-item"><span class="trust-icon">📦</span><div class="trust-text"><strong>75+ Produkte</strong><span>in der Datenbank</span></div></div>
+    <div class="trust-item"><span class="trust-icon">🔄</span><div class="trust-text"><strong>Täglich aktuell</strong><span>Preise werden täglich aktualisiert</span></div></div>
+    <div class="trust-item"><span class="trust-icon">🔔</span><div class="trust-text"><strong>Kostenloser Preiswecker</strong><span>Benachrichtigung bei Preissenkung</span></div></div>
+    <div class="trust-item"><span class="trust-icon">🌍</span><div class="trust-text"><strong>8 Länder</strong><span>DE, AT, CH, NL, ES, UK, FR, IT</span></div></div>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-title">🔥 Deals des Tages</div>
+    <a href="suche.html" class="sec-link">Alle Deals →</a>
+  </div>
+  <div class="deals-row">
+    <a href="produkt.html?id=mars-hydro-ts-3000-300w-led-grow-lampe-full-spectrum" style="text-decoration:none;color:inherit;"><div class="deal-card"><div class="deal-discount">-22%</div><div class="deal-emoji"><img loading="lazy" src="images/mars-hydro-ts3000.jpg" alt="Mars Hydro TS 3000"></div><div class="deal-name">Mars Hydro TS 3000 300W LED</div><div class="deal-prices"><span class="deal-price-new">€189</span><span class="deal-price-old">€243</span></div></div></a>
+    <a href="produkt.html?id=secret-jardin-dark-room-dr120-120-120-200-cm-growzelt" style="text-decoration:none;color:inherit;"><div class="deal-card"><div class="deal-discount">-18%</div><div class="deal-emoji"><img loading="lazy" src="images/secret-jardin-dr120.png" alt="Secret Jardin DR120"></div><div class="deal-name">Secret Jardin Dark Box 120</div><div class="deal-prices"><span class="deal-price-new">€90</span><span class="deal-price-old">€110</span></div></div></a>
+    <a href="produkt.html?id=biobizz-all-mix-50l-premium-bio-erde-fuer-indooranbau" style="text-decoration:none;color:inherit;"><div class="deal-card"><div class="deal-discount">-29%</div><div class="deal-emoji"><img loading="lazy" src="images/biobizz-all-mix.jpg" alt="BioBizz All-Mix"></div><div class="deal-name">BioBizz All-Mix 50L Erde</div><div class="deal-prices"><span class="deal-price-new">€20</span><span class="deal-price-old">€28</span></div></div></a>
+    <a href="produkt.html?id=autopot-easy2grow-kit-2-topf-schwerkraft-bewaesserung" style="text-decoration:none;color:inherit;"><div class="deal-card"><div class="deal-discount">-15%</div><div class="deal-emoji"><img loading="lazy" src="images/autopot-easy2grow.jpg" alt="Autopot Easy2Grow"></div><div class="deal-name">Autopot Easy2Grow System</div><div class="deal-prices"><span class="deal-price-new">€55</span><span class="deal-price-old">€65</span></div></div></a>
+  </div>
+
+  <div class="sec-header">
+    <div class="sec-title">Alle Kategorien</div>
+    <a href="suche.html" class="sec-link">Alle anzeigen →</a>
+  </div>
+  <div class="cat-grid">
+    <a href="suche.html?kat=led-lampen" class="cat-card"><span class="cat-emoji"><img loading="lazy" src="images/mars-hydro-ts3000.jpg" alt="LED Grow Lampe"></span><div><div class="cat-card-name">LED Grow Lampen</div><div class="cat-card-sub">124 Produkte · ab €45</div></div></a>
+    <a href="suche.html?kat=growzelte" class="cat-card"><span class="cat-emoji"><img loading="lazy" src="images/secret-jardin-dr120.png" alt="Growzelt"></span><div><div class="cat-card-name">Growzelte</div><div class="cat-card-sub">87 Produkte · ab €35</div></div></a>
+    <a href="suche.html?kat=duenger" class="cat-card"><span class="cat-emoji"><img loading="lazy" src="images/biobizz-all-mix.jpg" alt="Dünger & Substrate"></span><div><div class="cat-card-name">Dünger & Substrate</div><div class="cat-card-sub">210 Produkte · ab €8</div></div></a>
+    <a href="suche.html?kat=hydroponik" class="cat-card"><span class="cat-emoji"><img loading="lazy" src="images/cat-hydroponik.jpg" alt="Hydroponik"></span><div><div class="cat-card-name">Hydroponik</div><div class="cat-card-sub">96 Produkte · ab €25</div></div></a>
+    <a href="suche.html?kat=gemuse-indoor" class="cat-card"><span class="cat-emoji"><img loading="lazy" src="images/cat-gemuse-indoor.jpg" alt="Gemüse Indoor"></span><div><div class="cat-card-name">Gemüse Indoor</div><div class="cat-card-sub">64 Produkte · ab €20</div></div></a>
+    <a href="suche.html?kat=anzucht" class="cat-card"><span class="cat-emoji"><img loading="lazy" src="images/cat-anzucht.jpg" alt="Anzucht & Sämlinge"></span><div><div class="cat-card-name">Anzucht & Sämlinge</div><div class="cat-card-sub">52 Produkte · ab €5</div></div></a>
+    <a href="suche.html?kat=gewaechshaus" class="cat-card"><span class="cat-emoji"><img loading="lazy" src="images/cat-gewaechshaus.jpg" alt="Gewächshaus"></span><div><div class="cat-card-name">Gewächshaus</div><div class="cat-card-sub">43 Produkte · ab €60</div></div></a>
+    <a href="suche.html?kat=lueftung" class="cat-card"><span class="cat-emoji"><img loading="lazy" src="images/cat-lueftung.png" alt="Lüftung & Filter"></span><div><div class="cat-card-name">Lüftung & Filter</div><div class="cat-card-sub">68 Produkte · ab €30</div></div></a>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="sec-header">
+        <div class="sec-title">⭐ Beliebte Produkte</div>
+        <a href="suche.html" class="sec-link">Alle Produkte →</a>
+      </div>
+      <div class="products-row">
+        <a href="produkt.html?id=mars-hydro-ts-3000-300w-led-grow-lampe-full-spectrum" style="text-decoration:none;color:inherit;"><div class="prod-card">
+          <div class="prod-badge">Bestseller</div><div class="prod-wishlist" onclick="event.preventDefault();event.stopPropagation();toggleProdWishlist(this,'Mars Hydro TS 3000','€189')">♡</div>
+          <div class="prod-img"><img loading="lazy" src="images/mars-hydro-ts3000.jpg" alt="Mars Hydro TS 3000"></div>
+          <div class="prod-body">
+            <div class="prod-brand">Mars Hydro</div>
+            <div class="prod-name">TS 3000 – 300W LED Grow Lampe Full Spectrum</div>
+            <div class="prod-rating"><span class="stars">★★★★★</span><span class="rating-count">Ø 4.8 · 312 Bewertungen</span></div>
+            <div class="prod-price-block"><div><div class="prod-price-from">ab</div><div class="prod-price">€189,00</div></div><div class="prod-shops">6 Shops<br>verglichen</div></div>
+            <button class="prod-compare-btn" onclick="event.preventDefault();event.stopPropagation();location.href='produkt.html?id=mars-hydro-ts-3000-300w-led-grow-lampe-full-spectrum'">Preise vergleichen →</button>
+          </div>
+        </div></a>
+        <a href="produkt.html?id=spider-farmer-sf-2000-200w-led-mit-samsung-lm301b-chips" style="text-decoration:none;color:inherit;"><div class="prod-card">
+          <div class="prod-badge deal">Deal</div><div class="prod-wishlist" onclick="event.preventDefault();event.stopPropagation();toggleProdWishlist(this,'Spider Farmer SF-2000','€145')">♡</div>
+          <div class="prod-img"><img loading="lazy" src="images/spider-farmer-sf2000.jpg" alt="Spider Farmer SF-2000"></div>
+          <div class="prod-body">
+            <div class="prod-brand">Spider Farmer</div>
+            <div class="prod-name">SF-2000 – 200W LED Grow Lampe Samsung LM301B</div>
+            <div class="prod-rating"><span class="stars">★★★★★</span><span class="rating-count">Ø 4.7 · 198 Bewertungen</span></div>
+            <div class="prod-price-block"><div><div class="prod-price-from">ab</div><div class="prod-price">€145,00</div></div><div class="prod-shops">5 Shops<br>verglichen</div></div>
+            <button class="prod-compare-btn" onclick="event.preventDefault();event.stopPropagation();location.href='produkt.html?id=spider-farmer-sf-2000-200w-led-mit-samsung-lm301b-chips'">Preise vergleichen →</button>
+          </div>
+        </div></a>
+        <a href="produkt.html?id=secret-jardin-dark-room-dr120-120-120-200-cm-growzelt" style="text-decoration:none;color:inherit;"><div class="prod-card">
+          <div class="prod-badge">Bestseller</div><div class="prod-wishlist" onclick="event.preventDefault();event.stopPropagation();toggleProdWishlist(this,'Secret Jardin Dark Box 120','€90')">♡</div>
+          <div class="prod-img"><img loading="lazy" src="images/secret-jardin-dr120.png" alt="Secret Jardin DR120"></div>
+          <div class="prod-body">
+            <div class="prod-brand">Secret Jardin</div>
+            <div class="prod-name">Dark Box 120 – Growzelt 120×120×200cm</div>
+            <div class="prod-rating"><span class="stars">★★★★☆</span><span class="rating-count">Ø 4.5 · 87 Bewertungen</span></div>
+            <div class="prod-price-block"><div><div class="prod-price-from">ab</div><div class="prod-price">€90,00</div></div><div class="prod-shops">4 Shops<br>verglichen</div></div>
+            <button class="prod-compare-btn" onclick="event.preventDefault();event.stopPropagation();location.href='produkt.html?id=secret-jardin-dark-room-dr120-120-120-200-cm-growzelt'">Preise vergleichen →</button>
+          </div>
+        </div></a>
+        <a href="produkt.html?id=biobizz-all-mix-50l-premium-bio-erde-fuer-indooranbau" style="text-decoration:none;color:inherit;"><div class="prod-card">
+          <div class="prod-wishlist" onclick="event.preventDefault();event.stopPropagation();toggleProdWishlist(this,'BioBizz All-Mix 50L','€20')">♡</div>
+          <div class="prod-img"><img loading="lazy" src="images/biobizz-all-mix.jpg" alt="BioBizz All-Mix"></div>
+          <div class="prod-body">
+            <div class="prod-brand">BioBizz</div>
+            <div class="prod-name">All-Mix 50L Premium Bio-Erde</div>
+            <div class="prod-rating"><span class="stars">★★★★★</span><span class="rating-count">Ø 4.9 · 542 Bewertungen</span></div>
+            <div class="prod-price-block"><div><div class="prod-price-from">ab</div><div class="prod-price">€20,00</div></div><div class="prod-shops">7 Shops<br>verglichen</div></div>
+            <button class="prod-compare-btn" onclick="event.preventDefault();event.stopPropagation();location.href='produkt.html?id=biobizz-all-mix-50l-premium-bio-erde-fuer-indooranbau'">Preise vergleichen →</button>
+          </div>
+        </div></a>
+        <a href="produkt.html?id=autopot-easy2grow-kit-2-topf-schwerkraft-bewaesserung" style="text-decoration:none;color:inherit;"><div class="prod-card">
+          <div class="prod-badge deal">Deal</div><div class="prod-wishlist" onclick="event.preventDefault();event.stopPropagation();toggleProdWishlist(this,'Autopot Easy2Grow Kit','€55')">♡</div>
+          <div class="prod-img"><img loading="lazy" src="images/autopot-easy2grow.jpg" alt="Autopot Easy2Grow Kit"></div>
+          <div class="prod-body">
+            <div class="prod-brand">Autopot</div>
+            <div class="prod-name">Easy2Grow Kit – Automatisches Bewässerungssystem</div>
+            <div class="prod-rating"><span class="stars">★★★★☆</span><span class="rating-count">Ø 4.4 · 63 Bewertungen</span></div>
+            <div class="prod-price-block"><div><div class="prod-price-from">ab</div><div class="prod-price">€55,00</div></div><div class="prod-shops">3 Shops<br>verglichen</div></div>
+            <button class="prod-compare-btn" onclick="event.preventDefault();event.stopPropagation();location.href='produkt.html?id=autopot-easy2grow-kit-2-topf-schwerkraft-bewaesserung'">Preise vergleichen →</button>
+          </div>
+        </div></a>
+        <a href="produkt.html?id=aerogarden-harvest-360-6-pod-indoor-herb-garden" style="text-decoration:none;color:inherit;"><div class="prod-card">
+          <div class="prod-wishlist" onclick="event.preventDefault();event.stopPropagation();toggleProdWishlist(this,'AeroGarden Harvest 360','€89')">♡</div>
+          <div class="prod-img">🥦</div>
+          <div class="prod-body">
+            <div class="prod-brand">AeroGarden</div>
+            <div class="prod-name">Harvest 360 – Indoor Kräutergarten mit LED</div>
+            <div class="prod-rating"><span class="stars">★★★★★</span><span class="rating-count">Ø 4.6 · 421 Bewertungen</span></div>
+            <div class="prod-price-block"><div><div class="prod-price-from">ab</div><div class="prod-price">€89,00</div></div><div class="prod-shops">5 Shops<br>verglichen</div></div>
+            <button class="prod-compare-btn" onclick="event.preventDefault();event.stopPropagation();location.href='produkt.html?id=aerogarden-harvest-360-6-pod-indoor-herb-garden'">Preise vergleichen →</button>
+          </div>
+        </div></a>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-card-header">🔔 Preiswecker einrichten</div>
+        <div class="sidebar-card-body">
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Wir benachrichtigen dich wenn ein Produkt günstiger wird!</p>
+          <div class="preiswecker-form">
+            <input type="text" id="sidebarPwProdukt" placeholder="Produktname oder URL" />
+            <input type="number" id="sidebarPwPreis" placeholder="Wunschpreis in € (z.B. 150)" />
+            <input type="email" id="sidebarPwEmail" placeholder="Deine E-Mail-Adresse" onkeydown="if(event.key==='Enter')saveSidebarPreiswecker()" />
+            <button class="preiswecker-btn" onclick="saveSidebarPreiswecker()">🔔 Preiswecker aktivieren</button>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-header">🏪 Partner-Shops</div>
+        <div class="sidebar-card-body">
+          <div class="shop-item"><div><div class="shop-name">🇩🇪 Growmart</div><div class="shop-meta">Liefert in DE, AT, CH</div></div><span class="shop-commission">10%</span></div>
+          <div class="shop-item"><div><div class="shop-name">🇩🇪 Grow-Guru</div><div class="shop-meta">Liefert in DE, AT</div></div><span class="shop-commission">8%</span></div>
+          <div class="shop-item"><div><div class="shop-name">🇳🇱 EU Gardencenter</div><div class="shop-meta">Liefert EU-weit</div></div><span class="shop-commission">6%</span></div>
+          <div class="shop-item"><div><div class="shop-name">🇪🇸 Pevgrow</div><div class="shop-meta">Liefert EU-weit</div></div><span class="shop-commission">7%</span></div>
+          <div class="shop-item"><div><div class="shop-name">🇩🇪 Amazon.de</div><div class="shop-meta">Liefert EU-weit</div></div><span class="shop-commission">5%</span></div>
+          <a href="#" style="display:block;text-align:center;margin-top:12px;font-size:0.78rem;color:var(--primary);">Alle 20 Shops anzeigen →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Grow<em>Check</em> 🌱</div>
+    <div class="footer-links">
+      <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a>
+      <a href="#" onclick="showCookieSettings();return false;">Cookie-Einstellungen</a><a href="mailto:kontakt@growcheck.eu">Kontakt</a><a href="#">Für Shops</a>
+    </div>
+    <div class="footer-copy">© 2025 GrowCheck · growcheck.eu</div>
+  </div>
+</footer>
+
+<!-- ── STANDORT MODAL ────────────────────────────────────────── -->
+<div class="modal-overlay" id="plzModal" onclick="if(event.target===this)closeModal('plzModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('plzModal')">✕</button>
+    <h2>📍 Dein Standort</h2>
+    <p>Gib deine Postleitzahl ein um zu sehen welche Shops in deine Region liefern und die besten Versandkosten haben.</p>
+    <div class="modal-input-row">
+      <input type="text" placeholder="z.B. 70173" maxlength="5" id="plzModalInput" onkeydown="if(event.key==='Enter')savePlz()" />
+      <button class="modal-btn" onclick="savePlz()">Bestätigen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── AUTH MODAL ────────────────────────────────────────────── -->
+<div class="modal-overlay" id="authModal" onclick="if(event.target===this)closeModal('authModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+    <div style="font-size:1.8rem;margin-bottom:12px;">🌱</div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchAuthTab('login')">Anmelden</button>
+      <button class="modal-tab" onclick="switchAuthTab('register')">Registrieren</button>
+    </div>
+    <div class="modal-tab-panel active" id="authLogin">
+      <div class="modal-form">
+        <input type="email" placeholder="E-Mail-Adresse" autocomplete="email" />
+        <input type="password" placeholder="Passwort" autocomplete="current-password" />
+        <button class="modal-form-btn" onclick="closeModal('authModal');showToast('Willkommen zurück! 🌱')">Anmelden</button>
+        <p class="modal-link"><a onclick="switchAuthTab('register')">Noch kein Konto? Jetzt registrieren</a></p>
+        <p class="modal-link" style="margin-top:-4px;"><a>Passwort vergessen?</a></p>
+      </div>
+    </div>
+    <div class="modal-tab-panel" id="authRegister">
+      <div class="modal-form">
+        <input type="text" placeholder="Vollständiger Name" autocomplete="name" />
+        <input type="email" placeholder="E-Mail-Adresse" autocomplete="email" />
+        <input type="password" placeholder="Passwort (min. 8 Zeichen)" />
+        <input type="password" placeholder="Passwort wiederholen" />
+        <button class="modal-form-btn" onclick="closeModal('authModal');showToast('Konto erstellt! Willkommen bei GrowCheck 🌱')">Konto erstellen</button>
+        <p class="modal-link"><a onclick="switchAuthTab('login')">Bereits ein Konto? Anmelden</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PREISWECKER MODAL ─────────────────────────────────────── -->
+<div class="modal-overlay" id="preisweckerModal" onclick="if(event.target===this)closeModal('preisweckerModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('preisweckerModal')">✕</button>
+    <h2>🔔 Preiswecker einrichten</h2>
+    <p>Wir benachrichtigen dich per E-Mail sobald ein Produkt deinen Wunschpreis erreicht.</p>
+    <div class="modal-form">
+      <input type="text" id="pwProdukt" placeholder="Produktname oder URL einfügen" />
+      <input type="number" id="pwPreis" placeholder="Wunschpreis in € (z.B. 150)" min="0" step="0.01" />
+      <input type="email" id="pwEmail" placeholder="Deine E-Mail-Adresse" onkeydown="if(event.key==='Enter')savePreiswecker()" />
+      <button class="modal-form-btn" onclick="savePreiswecker()">🔔 Preiswecker aktivieren</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MERKZETTEL MODAL ──────────────────────────────────────── -->
+<div class="modal-overlay" id="merkzettelModal" onclick="if(event.target===this)closeModal('merkzettelModal')">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('merkzettelModal')">✕</button>
+    <h2>♡ Mein Merkzettel</h2>
+    <p>Deine gespeicherten Produkte auf einen Blick.</p>
+    <div id="merkzettelList"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  function saveSidebarPreiswecker() {
+    const produkt = document.getElementById('sidebarPwProdukt').value.trim();
+    const email = document.getElementById('sidebarPwEmail').value.trim();
+    if (!produkt) { showToast('Bitte einen Produktnamen eingeben.', 'error'); return; }
+    if (!email || !email.includes('@')) { showToast('Bitte eine gültige E-Mail eingeben.', 'error'); return; }
+    showToast('🔔 Preiswecker für "' + produkt + '" aktiviert!');
+  }
+
+  function toggleProdWishlist(btn, name, price) {
+    const exists = getWishlist().find(i=>i.name===name);
+    if (exists) { saveWishlist(getWishlist().filter(i=>i.name!==name)); btn.textContent='♡'; btn.style.color=''; updateWishlistBadge(); showToast('Vom Merkzettel entfernt.'); }
+    else { addToWishlist(name, price); btn.textContent='♥'; btn.style.color='var(--red)'; }
+  }
+
+  // ── Hero search ─────────────────────────────────────────────
+  function heroSearch() {
+    const q = document.getElementById('heroSearchInput').value.trim();
+    const plz = document.getElementById('plzInput').value.trim();
+    if (plz && (plz.length!==5 || !/^\d+$/.test(plz))) { showToast('Bitte eine gültige 5-stellige PLZ eingeben.','error'); return; }
+    location.href = q ? 'suche.html?q='+encodeURIComponent(q) : 'suche.html';
+  }
+
+  // ── PLZ ─────────────────────────────────────────────────────
+  function savePlz() {
+    const plz = document.getElementById('plzModalInput').value.trim();
+    if (plz.length===5 && /^\d+$/.test(plz)) {
+      document.getElementById('plzDisplay').textContent = plz;
+      document.getElementById('plzBar').style.display = 'flex';
+      closeModal('plzModal');
+    } else { showToast('Bitte eine gültige 5-stellige PLZ eingeben.','error'); }
+  }
+  document.getElementById('plzInput').addEventListener('keydown', function(e) {
+    if (e.key==='Enter') {
+      const plz = this.value.trim();
+      if (plz.length===5 && /^\d+$/.test(plz)) { document.getElementById('plzDisplay').textContent=plz; document.getElementById('plzBar').style.display='flex'; }
+      else if (plz.length>0) showToast('Bitte eine gültige 5-stellige PLZ eingeben.','error');
+    }
+  });
+
+  // ── Init ────────────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', function() {
+    updateWishlistBadge();
+    document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open')); });
+  });
+</script>
+<script src="cookie-consent.js"></script>
+</body>
+</html>
